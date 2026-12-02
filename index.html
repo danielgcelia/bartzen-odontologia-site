@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bartzen Odontologia | Dra. Vívian Bartzen — Cirurgiã-Dentista em Porto Alegre</title>
+  <meta name="description" content="Consultório Odontológico Bartzen Odontologia no Centro Histórico de Porto Alegre. Odontologia digital, Ortodontia, Alinhadores Transparentes e Implantodontia com Dra. Vívian Bartzen (CRO-RS 18761)." />
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0F2537;
+      --navy-light: #1A3A54;
+      --wood: #C49A6C;
+      --wood-dark: #A67D52;
+      --sand: #F7F4EF;
+      --white: #FFFFFF;
+      --text: #2C3A47;
+      --muted: #5C6B78;
+      --border: #E6E0D6;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(15, 37, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background-color: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-wood {
+      background-color: var(--wood);
+      color: var(--white);
+    }
+    .btn-wood:hover {
+      background-color: var(--wood-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-outline:hover {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--wood-dark);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--wood-dark); }
+
+    .nav-cta { padding: 10px 20px; font-size: 0.88rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--sand) 0%, #FFFFFF 100%);
+      padding: 84px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(196, 154, 108, 0.16);
+      color: var(--wood-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cro {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(196, 154, 108, 0.18);
+    }
+
+    .hero-card h3 {
+      color: var(--white);
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wood);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Faixa de Confiança */
+    .trust-bar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 26px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block;
+      color: var(--wood);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .trust-item span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Seções Gerais */
+    section { padding: 80px 0; }
+    .bg-sand { background-color: var(--sand); }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 14px;
+    }
+    .section-header p { color: var(--muted); }
+
+    /* Cards de Tratamentos */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--wood-dark);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* O Consultório & Dra. Vívian */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .feature-list li {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+    }
+    .feature-list strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+    .profile-box {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .profile-box h3 { font-size: 1.6rem; margin-bottom: 6px; }
+    .profile-cro {
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .profile-box p { color: var(--muted); margin-bottom: 14px; font-size: 0.96rem; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    details {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    summary {
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--wood-dark);
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Contato e Mapa */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .contact-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .contact-card h2 { color: var(--white); font-size: 1.8rem; margin-bottom: 10px; }
+    .contact-info { display: grid; gap: 14px; font-size: 0.95rem; color: rgba(255,255,255,0.88); }
+    .contact-info strong { color: var(--wood); display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 360px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; min-height: 360px; }
+
+    /* Rodapé */
+    footer {
+      background: #0A1A27;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 44px 0 32px;
+      font-size: 0.86rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 20px;
+    }
+    .footer-brand strong {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .social-links { display: flex; gap: 16px; align-items: center; }
+    .social-links a {
+      color: var(--wood);
+      font-weight: 600;
+    }
+    .social-links a:hover { text-decoration: underline; }
+    .footer-legal {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.58);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero-grid, .split-grid, .contact-grid, .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 52px 0; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-name">Bartzen Odontologia</span>
+        <span class="brand-sub">Dra. Vívian Bartzen • CRO-RS 18761</span>
+      </a>
+      <nav>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#consultorio">O Consultório</a>
+        <a href="#profissional">Dra. Vívian</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="#contato" class="btn btn-primary nav-cta js-agenda-link">Agendar Consulta</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Centro Histórico • Porto Alegre</span>
+        <h1>Odontologia digital com acolhimento e previsibilidade.</h1>
+        <p>
+          Cuidado odontológico individualizado, planejamento em 3D e ambiente acolhedor
+          no coração de Porto Alegre — pensado para oferecer clareza, conforto e saúde bucal duradoura.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary js-agenda-link" target="_blank" rel="noopener">
+            Agendar Consulta Online
+          </a>
+          <a href="#" class="btn btn-outline js-whatsapp-link" target="_blank" rel="noopener">
+            Falar pelo WhatsApp
+          </a>
+        </div>
+        <div class="hero-cro">
+          Consultório Odontológico • <strong>Dra. Vívian Bartzen</strong> — Cirurgiã-Dentista (CRO-RS 18761)
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Como é a sua experiência aqui</h3>
+        <ul>
+          <li>
+            <span class="dot"></span>
+            <span><strong>Escaneamento Digital 3D:</strong> planejamento preciso e confortável, sem moldagens desconfortáveis.</span>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <span><strong>Atendimento sem pressa:</strong> consulta individualizada para ouvir suas queixas e explicar cada etapa com transparência.</span>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <span><strong>Rigor em Biossegurança:</strong> protocolos atualizados de esterilização e controle sanitário.</span>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <span><strong>Localização acessível:</strong> Rua dos Andradas, 1664 — 2º andar, Centro Histórico de Porto Alegre.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa de Confiança -->
+  <div class="trust-bar">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <strong>Fluxo Digital 3D</strong>
+        <span>Escaneamento intraoral de alta precisão</span>
+      </div>
+      <div class="trust-item">
+        <strong>Ortodontia e Implantes</strong>
+        <span>Especialidades registradas no CRO-RS</span>
+      </div>
+      <div class="trust-item">
+        <strong>Biossegurança</strong>
+        <span>Protocolos alinhados às normas da ANVISA</span>
+      </div>
+      <div class="trust-item">
+        <strong>Centro Histórico</strong>
+        <span>Rua dos Andradas, 1664 — 2º andar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tratamentos -->
+  <section id="tratamentos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Áreas de Atendimento</h2>
+        <p>Planejamento personalizado com foco em saúde, função mastigatória, prevenção e estética natural.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-tag">Ortodontia Digital</span>
+          <h3>Alinhadores Transparentes</h3>
+          <p>
+            Tratamento ortodôntico discreto e removível, planejado digitalmente em 3D para oferecer
+            conforto na rotina, facilidade de higienização e previsibilidade no acompanhamento.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Especialidade</span>
+          <h3>Ortodontia</h3>
+          <p>
+            Diagnóstico e correção do posicionamento dentário e das bases ósseas para crianças,
+            adolescentes e adultos, respeitando a biologia e a harmonia facial de cada paciente.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Especialidade</span>
+          <h3>Implantes e Reabilitação Oral</h3>
+          <p>
+            Reposição de dentes perdidos com planejamento digital e materiais biocompatíveis,
+            devolvendo segurança ao mastigar, saúde articular e naturalidade ao sorriso.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Cuidado Contínuo</span>
+          <h3>Odontologia Preventiva e Restauradora</h3>
+          <p>
+            Acompanhamento periódico, profilaxia, restaurações estéticas e orientações personalizadas
+            para manter dentes e gengivas saudáveis ao longo dos anos.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- O Consultório -->
+  <section id="consultorio" class="bg-sand">
+    <div class="container split-grid">
+      <div>
+        <span class="badge">O Consultório</span>
+        <h2>Tecnologia a serviço do conforto e da clareza.</h2>
+        <p style="margin-top: 16px; color: var(--muted);">
+          Nosso consultório foi projetado para quebrar a sensação fria dos ambientes clínicos tradicionais.
+          Combinamos acolhimento humano, organização rigorosa e odontologia digital para que você entenda
+          exatamente o seu diagnóstico antes de iniciar qualquer tratamento.
+        </p>
+      </div>
+
+      <ul class="feature-list">
+        <li>
+          <strong>Diagnóstico visual e participativo</strong>
+          Você acompanha seu escaneamento em tela e compreende cada recomendação clínica sem jargões.
+        </li>
+        <li>
+          <strong>Ambiente calmo e acolhedor</strong>
+          Espaço planejado para reduzir a ansiedade odontológica, com iluminação confortável e atendimento pontual.
+        </li>
+        <li>
+          <strong>Acompanhamento próximo</strong>
+          Orientações claras para cada fase do tratamento e canal direto com a equipe para tirar dúvidas.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sobre a Profissional -->
+  <section id="profissional">
+    <div class="container split-grid">
+      <div class="profile-box">
+        <span class="badge">Responsável pelo Atendimento</span>
+        <h3>Dra. Vívian Bartzen</h3>
+        <span class="profile-cro">Cirurgiã-Dentista • CRO-RS 18761</span>
+        <p>
+          Especialista em <strong>Ortodontia</strong> e <strong>Implantodontia</strong>, atua com foco em
+          odontologia baseada em evidências, planejamento digital e atendimento humanizado para pacientes
+          de todas as idades.
+        </p>
+        <p>
+          Cada consulta é conduzida com escuta ativa, transparência nas opções terapêuticas e compromisso
+          ético com a saúde bucal de longo prazo.
+        </p>
+      </div>
+
+      <div>
+        <h2>Compromisso ético e atualização constante</h2>
+        <p style="margin-top: 16px; color: var(--muted);">
+          Acreditamos que um bom tratamento começa por um diagnóstico bem feito. Por isso, priorizamos
+          a educação do paciente, a prevenção e o uso criterioso da tecnologia digital em cada etapa —
+          da primeira consulta à manutenção periódica.
+        </p>
+        <div style="margin-top: 26px;">
+          <a href="#" class="btn btn-wood js-whatsapp-link" target="_blank" rel="noopener">
+            Tirar dúvidas pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" class="bg-sand">
+    <div class="container">
+      <div class="section-header">
+        <h2>Dúvidas Frequentes</h2>
+        <p>Informações rápidas para facilitar a sua primeira visita.</p>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Como funciona a primeira consulta?</summary>
+          <p>
+            Na consulta inicial realizamos uma conversa detalhada sobre seu histórico de saúde e objetivos,
+            exame clínico completo e, quando indicado, escaneamento digital para apresentar um plano de cuidado
+            claro e individualizado.
+          </p>
+        </details>
+
+        <details>
+          <summary>Como posso agendar meu horário?</summary>
+          <p>
+            Você pode agendar diretamente pelo nosso sistema de agendamento online ou enviar uma mensagem pelo
+            WhatsApp para escolher o melhor dia e turno disponíveis.
+          </p>
+        </details>
+
+        <details>
+          <summary>Onde fica o consultório e como chegar?</summary>
+          <p>
+            Estamos localizados na Rua dos Andradas, 1664 — 2º andar, no Centro Histórico de Porto Alegre/RS,
+            com fácil acesso por transporte público e estacionamentos próximos.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato e Mapa -->
+  <section id="contato">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <div>
+          <h2>Agende sua consulta</h2>
+          <p style="color: rgba(255,255,255,0.82); margin-bottom: 24px;">
+            Escolha o canal mais prático para você. Nossa equipe retorna rapidamente.
+          </p>
+
+          <div class="contact-info">
+            <div>
+              <strong>Endereço</strong>
+              Rua dos Andradas, 1664 — 2º andar<br />
+              Centro Histórico, Porto Alegre — RS
+            </div>
+            <div>
+              <strong>Atendimento</strong>
+              Consultas com hora marcada — Segunda a Sexta
+            </div>
+            <div>
+              <strong>Profissional</strong>
+              Dra. Vívian Bartzen • Cirurgiã-Dentista • CRO-RS 18761
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom: 0;">
+          <a href="#" class="btn btn-wood js-agenda-link" target="_blank" rel="noopener">
+            Agendamento Online
+          </a>
+          <a href="#" class="btn btn-outline js-whatsapp-link" style="color: #fff; border-color: rgba(255,255,255,0.5);" target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe
+          title="Localização Bartzen Odontologia — Rua dos Andradas, 1664, Porto Alegre"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+dos+Andradas,+1664,+Centro+Hist%C3%B3rico,+Porto+Alegre+-+RS&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Bartzen Odontologia</strong>
+          Dra. Vívian Bartzen • Cirurgiã-Dentista • CRO-RS 18761<br />
+          Rua dos Andradas, 1664, 2º andar — Centro Histórico, Porto Alegre/RS
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="js-instagram-link" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" class="js-facebook-link" target="_blank" rel="noopener">Facebook</a>
+          <a href="#" class="js-whatsapp-link" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© <span id="year"></span> Bartzen Odontologia. Todos os direitos reservados.</span>
+        <span>Conteúdo informativo em conformidade com o Código de Ética Odontológica (CFO) e LGPD.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Configuração rápida de links (substitua pelos seus links reais antes de publicar) -->
+  <script>
+    const CONFIG = {
+      whatsappNumber: "555134141211", // Coloque aqui o WhatsApp real (55 + DDD + número)
+      whatsappText: "Olá! Gostaria de agendar uma consulta na Bartzen Odontologia.",
+      controleOdontoUrl: "https://SEU-LINK-CONTROLE-ODONTO-AQUI", // Ou deixe vazio para usar o WhatsApp
+      instagramUrl: "https://www.instagram.com/bartzenodontologia/",
+      facebookUrl: "https://www.facebook.com/bartzenodontologia"
+    };
+
+    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappText)}`;
+    const agendaUrl = CONFIG.controleOdontoUrl.includes("SEU-LINK") ? waUrl : CONFIG.controleOdontoUrl;
+
+    document.querySelectorAll(".js-whatsapp-link").forEach(el => el.href = waUrl);
+    document.querySelectorAll(".js-agenda-link").forEach(el => el.href = agendaUrl);
+    document.querySelectorAll(".js-instagram-link").forEach(el => el.href = CONFIG.instagramUrl);
+    document.querySelectorAll(".js-facebook-link").forEach(el => el.href = CONFIG.facebookUrl);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
